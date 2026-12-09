@@ -46,3 +46,12 @@ Bez klucza w `.env` aplikacja działa lokalnie z przykładowymi znajomymi.
 - Zmiana pozycji ▲▼ tydzień do tygodnia, powiadomienie „Kuba cię wyprzedził”.
 - Ustawienia: długość przerwy, kg/lb.
 - Build do sklepów przez EAS (`eas build`); wersja na iOS nie wymaga Maca.
+
+## Wydanie (Google Play)
+
+- Build: EAS (`eas.json`). `preview` → APK do instalacji na telefonie, `production` → AAB do Play.
+- Zmienne `EXPO_PUBLIC_SUPABASE_*` są w EAS (środowiska preview/production), bo `.env` nie trafia do buildu w chmurze.
+- `npx eas-cli build -p android --profile preview` – testowy APK.
+- `npx eas-cli build -p android --profile production` – plik do Play Console.
+- Grafiki do sklepu: `store/`, strona z polityką prywatności: `site/`.
+- Usuwanie konta wymaga funkcji z `supabase/delete_account.sql`.
