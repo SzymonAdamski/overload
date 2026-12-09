@@ -22,8 +22,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0a0910"
-      },
-      "versionCode": 1
+      }
     },
     "plugins": [
       "expo-font",
