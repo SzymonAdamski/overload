@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Dirt;src:url("../node_modules/@expo-google-fonts/rubik-dirt/400Regular/RubikDirt_400Regular.ttf")}
+@font-face{font-family:Mono;src:url("../node_modules/@expo-google-fonts/space-mono/700Bold/SpaceMono_700Bold.ttf")}
+html,body{margin:0;background:transparent;overflow:hidden}
+#c{position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:#0a0910}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(157,123,255,.45),rgba(157,123,255,0) 65%)}
+.art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.bar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) skewY(-8deg);background:#8dff3a;box-shadow:0 0 0 0 #000}
+.plate{position:absolute;top:50%;transform:translate(-50%,-50%) skewY(-8deg);background:#ff2d8a;border:solid #0a0910}
+.O{position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);font-family:Dirt;color:#f2f0f8;line-height:1;
+ text-shadow:calc(var(--u)*-.022) 0 0 #ff2d8a, calc(var(--u)*.022) 0 0 #1ec8e8}
+.word{position:absolute;left:50%;transform:translateX(-50%);font-family:Dirt;color:#f2f0f8;white-space:nowrap;
+ text-shadow:-5px 0 0 #ff2d8a,5px 0 0 #1ec8e8}
+.tag{position:absolute;left:50%;transform:translateX(-50%);font-family:Mono;color:#a7a0bb;letter-spacing:.3em;white-space:nowrap}
+</style></head><body><div id="c"></div><script>
+const q=new URLSearchParams(location.search), mode=q.get('m')||'icon';
+const W=+q.get('w')||1024, H=+q.get('h')||1024;
+const c=document.getElementById('c'); c.style.width=W+'px'; c.style.height=H+'px';
+// u = rozmiar znaku; fg (adaptive) musi zmieścić się w bezpiecznym kole ~66%
+const u = mode==='icon'? W*0.82 : mode==='fg'? W*0.6 : mode==='splash'? W*0.8 : H*0.62;
+const withBg = mode==='icon'||mode==='feature';
+let h='';
+if(withBg) h+='<div class="bg"></div><div class="scan"></div>';
+const cx = mode==='feature'? W*0.19 : W/2;
+h+='<div class="glow" style="width:'+u*1.2+'px;height:'+u*1.2+'px;left:'+(cx-u*.6)+'px;top:'+(H/2-u*.6)+'px"></div>';
+// sztanga: zielony gryf przez środek, różowe talerze po bokach, litera O jako "krążek"
+h+='<div style="position:absolute;left:'+(cx-W/2)+'px;top:0;width:'+W+'px;height:'+H+'px;--u:'+u+'px">';
+h+='<div class="bar" style="width:'+u*1.08+'px;height:'+u*.07+'px"></div>';
+for(const s of [-1,1]){
+  h+='<div class="plate" style="left:calc(50% + '+s*u*.47+'px);width:'+u*.075+'px;height:'+u*.36+'px;border-width:'+u*.012+'px"></div>';
+}
+h+='<div class="O" style="font-size:'+u*.95+'px">O</div></div>';
+if(mode==='feature'){
+  h+='<div class="word" style="left:67%;top:'+H*0.3+'px;font-size:'+H*0.19+'px">OVERLOAD</div>';
+  h+='<div class="tag" style="left:67%;top:'+H*0.6+'px;font-size:'+H*0.042+'px">RANGI · MAPA SIŁY · TRENING</div>';
+}
+c.innerHTML=h;
+</script></body></html>
