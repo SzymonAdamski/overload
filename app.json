@@ -42,6 +42,12 @@
     "icon": "./assets/icon.png",
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "68f3b6d9-17d3-4550-824a-eceef85d3270"
+      }
+    },
+    "owner": "zajzajer"
   }
 }
