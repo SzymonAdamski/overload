@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, Share, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, Share, Text, TextInput, View } from 'react-native';
+import { PRIVACY_URL } from '../config';
 import { inviteLink, useCloud } from '../cloud/cloud';
 import { C, F } from '../theme/tokens';
 import { Body, Btn, Label, Mono, Panel, Tape, success } from './ui';
@@ -28,6 +29,10 @@ export function AccountSection() {
         </Body>
         <Btn label={cloud.busy ? 'Logowanie…' : 'Zaloguj przez Google'} variant="secondary" disabled={cloud.busy} onPress={cloud.signInWithGoogle} />
         {cloud.error && <Body style={{ color: C.danger, marginTop: 8, fontSize: 13 }}>{cloud.error}</Body>}
+        <Body style={{ color: C.textFaint, fontSize: 12, marginTop: 10 }}>
+          Logując się, akceptujesz{' '}
+          <Text accessibilityRole="link" onPress={() => Linking.openURL(PRIVACY_URL)} style={{ color: C.cyan, textDecorationLine: 'underline' }}>politykę prywatności</Text>.
+        </Body>
       </Panel>
     );
 

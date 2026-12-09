@@ -1,5 +1,6 @@
 import React from 'react';
-import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { PRIVACY_URL } from '../config';
 import { AccountSection } from '../components/account';
 import { RankChip } from '../components/RankBadge';
 import { Body, Btn, Header, Label, Mono, Stepper, tap } from '../components/ui';
@@ -104,6 +105,9 @@ export function ProfileScreen() {
           ])
         }
       />
+      <Pressable accessibilityRole="link" onPress={() => Linking.openURL(PRIVACY_URL)} style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontFamily: F.mono, color: C.textMuted, fontSize: 12, letterSpacing: 1.2, textDecorationLine: 'underline' }}>Polityka prywatności</Text>
+      </Pressable>
     </ScrollView>
   );
 }
