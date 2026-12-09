@@ -127,6 +127,30 @@ export function AccountSection() {
         <Tape color={C.paper} rotate={1}>Synchronizacja włączona</Tape>
       </View>
       <Btn label="Wyloguj" variant="ghost" onPress={cloud.signOut} />
+      <Pressable
+        accessibilityRole="button"
+        onPress={() =>
+          Alert.alert(
+            'Usunąć konto?',
+            'Z serwera znikną na zawsze: twój profil, maksy, kod znajomego i lista znajomych. Dane zapisane na tym telefonie zostaną. Tego nie da się cofnąć.',
+            [
+              { text: 'Anuluj', style: 'cancel' },
+              {
+                text: 'Usuń konto',
+                style: 'destructive',
+                onPress: () =>
+                  cloud.deleteAccount().then(
+                    () => Alert.alert('Konto usunięte', 'Twoje dane zostały usunięte z serwera.'),
+                    (e) => Alert.alert('Nie udało się', e instanceof Error ? e.message : String(e)),
+                  ),
+              },
+            ],
+          )
+        }
+        style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}
+      >
+        <Text style={{ fontFamily: F.monoBold, color: C.danger, fontSize: 12, letterSpacing: 1.5 }}>USUŃ KONTO</Text>
+      </Pressable>
     </View>
   );
 }

@@ -20,6 +20,8 @@ type Ctx = {
   addFriend: (code: string) => Promise<CloudProfile>;
   removeFriend: (id: string) => Promise<void>;
   refresh: () => Promise<void>;
+  /** Trwale usuwa konto z serwera (profil, maksy, znajomości) i wylogowuje. */
+  deleteAccount: () => Promise<void>;
 };
 
 const CloudCtx = createContext<Ctx | null>(null);
@@ -164,6 +166,15 @@ export function CloudProvider({ children }: { children: React.ReactNode }) {
         await loadFriends();
       },
       refresh: loadFriends,
+      deleteAccount: async () => {
+        if (!supabase) return;
+        const { error: e } = await supabase.rpc('delete_account');
+        if (e) throw new Error(humanError(e.message));
+        // konto już nie istnieje – czyścimy sesję lokalnie, bez pytania serwera
+        await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+        setMe(null);
+        setFriends([]);
+      },
     }),
     [session, me, friends, busy, error, signInWithGoogle, loadFriends],
   );
