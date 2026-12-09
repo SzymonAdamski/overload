@@ -1,0 +1,19 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.DS_Store
+.env
+
+# natywne foldery z prebuild / buildy / klucze
+/android
+/ios
+*.apk
+*.aab
+*.jks
+*.keystore
+credentials.json
+google-services.json
+.env.*
+!.env.example

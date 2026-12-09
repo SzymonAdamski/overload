@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "OVERLOAD",
+    "slug": "overload",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "overload",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0a0910",
+    "splash": {
+      "backgroundColor": "#0a0910"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.overload.gym"
+    },
+    "android": {
+      "package": "app.overload.gym",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-font",
+      "expo-status-bar",
+      "expo-splash-screen",
+      "expo-web-browser"
+    ]
+  }
+}
