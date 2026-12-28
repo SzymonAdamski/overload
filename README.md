@@ -1,11 +1,19 @@
-# OVERLOAD – aplikacja (Expo / React Native)
+# OVERLOAD
 
-Wygląd pochodzi z `../overload-design-system`. Tokeny są w `src/theme/tokens.ts`, a ścieżki mapy siły w `src/data/bodyPaths.ts` (wygenerowane z `preview/MuscleMap.html`).
+Aplikacja do treningu siłowego na Androida i iOS, napisana w Expo i React Native. Układaj plan tygodnia, zapisuj serie i śledź postępy na mapie siły. Rangi ćwiczeń opierają się na szacowanym 1RM. Aplikacja zapisuje dane lokalnie, a po skonfigurowaniu Supabase pozwala synchronizować profil i porównywać wyniki ze znajomymi.
+
+## Zrzuty ekranu z Androida
+
+<p>
+  <img src="docs/screenshots/start.png" alt="Ekran powitalny" width="240">
+  <img src="docs/screenshots/mapa-sily.png" alt="Ekran główny z mapą siły" width="240">
+  <img src="docs/screenshots/trening.png" alt="Zapis serii w trakcie treningu" width="240">
+</p>
 
 ## Uruchomienie na telefonie
 
 1. Zainstaluj na telefonie **Expo Go** (Google Play / App Store).
-2. W tym folderze uruchom `npm start`.
+2. Zainstaluj zależności poleceniem `npm ci`, a potem uruchom `npm start`.
 3. Zeskanuj kod QR z terminala: na Androidzie w Expo Go, na iPhonie aparatem. Telefon i komputer muszą być w tej samej sieci Wi-Fi. Jeśli nie są, użyj `npx expo start --tunnel`.
 
 Sprawdzenie typów: `npm run typecheck`.
